@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run Windows Forms with demo data",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": ["/d", "/c", "scripts\\build.cmd", "demo"],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Build and test native C++",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "scripts\\build.cmd",
+        "test"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Run training desk",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "scripts\\build.cmd",
+        "run"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Build historical Windows Forms",
+      "type": "process",
+      "command": "cmd.exe",
+      "args": [
+        "/d",
+        "/c",
+        "scripts\\build.cmd",
+        "desktop"
+      ],
+      "problemMatcher": "$msCompile"
+    }
+  ]
+}

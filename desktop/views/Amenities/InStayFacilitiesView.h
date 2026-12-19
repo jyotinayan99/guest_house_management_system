@@ -1,0 +1,176 @@
+#pragma once
+#include "ViewCabView.h"
+#include "ViewRestaurantsView.h"
+#include "ViewMessView.h"
+#include "ViewTouristPlacesView.h"
+using namespace System;
+using namespace System::ComponentModel;
+using namespace System::Collections;
+using namespace System::Windows::Forms;
+using namespace System::Data;
+using namespace System::Drawing;
+
+namespace GuestHouseManagement {
+
+	/// <summary>
+	/// Summary for InStayFacilitiesView
+	/// </summary>
+	public ref class InStayFacilitiesView : public System::Windows::Forms::UserControl
+	{
+	public:
+		InStayFacilitiesView(void)
+		{
+			InitializeComponent();
+			//
+			//TODO: Add the constructor code here
+			//
+		}
+
+	protected:
+		/// <summary>
+		/// Clean up any resources being used.
+		/// </summary>
+		~InStayFacilitiesView()
+		{
+			if (components)
+			{
+				delete components;
+			}
+		}
+	private: System::Windows::Forms::Button^  button1;
+	private: System::Windows::Forms::Button^  button2;
+	private: System::Windows::Forms::Button^  button3;
+	private: System::Windows::Forms::Button^  button4;
+
+	private: System::Windows::Forms::Panel^  Output_Panel;
+	protected:
+
+	private:
+		/// <summary>
+		/// Required designer variable.
+		/// </summary>
+		System::ComponentModel::Container ^components;
+
+#pragma region Windows Form Designer generated code
+		/// <summary>
+		/// Required method for Designer support - do not modify
+		/// the contents of this method with the code editor.
+		/// </summary>
+		void InitializeComponent(void)
+		{
+			this->button1 = (gcnew System::Windows::Forms::Button());
+			this->button2 = (gcnew System::Windows::Forms::Button());
+			this->button3 = (gcnew System::Windows::Forms::Button());
+			this->button4 = (gcnew System::Windows::Forms::Button());
+			this->Output_Panel = (gcnew System::Windows::Forms::Panel());
+			this->SuspendLayout();
+			//
+			// button1
+			//
+			this->button1->BackColor = System::Drawing::Color::OrangeRed;
+			this->button1->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)));
+			this->button1->Font = (gcnew System::Drawing::Font(L"Century Gothic", 15));
+			this->button1->Location = System::Drawing::Point(22, 88);
+			this->button1->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->button1->Name = L"button1";
+			this->button1->Size = System::Drawing::Size(167, 40);
+			this->button1->TabIndex = 1;
+			this->button1->Text = L"Cab Details";
+			this->button1->UseVisualStyleBackColor = false;
+			this->button1->Click += gcnew System::EventHandler(this, &InStayFacilitiesView::OnButton1Click);
+			//
+			// button2
+			//
+			this->button2->BackColor = System::Drawing::Color::OrangeRed;
+			this->button2->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)));
+			this->button2->Font = (gcnew System::Drawing::Font(L"Century Gothic", 15));
+			this->button2->Location = System::Drawing::Point(22, 157);
+			this->button2->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->button2->Name = L"button2";
+			this->button2->Size = System::Drawing::Size(167, 40);
+			this->button2->TabIndex = 2;
+			this->button2->Text = L"Mess Details";
+			this->button2->UseVisualStyleBackColor = false;
+			this->button2->Click += gcnew System::EventHandler(this, &InStayFacilitiesView::OnButton2Click);
+			//
+			// button3
+			//
+			this->button3->BackColor = System::Drawing::Color::OrangeRed;
+			this->button3->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)));
+			this->button3->Font = (gcnew System::Drawing::Font(L"Century Gothic", 15));
+			this->button3->Location = System::Drawing::Point(22, 229);
+			this->button3->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->button3->Name = L"button3";
+			this->button3->Size = System::Drawing::Size(167, 40);
+			this->button3->TabIndex = 3;
+			this->button3->Text = L"Tourist HotSpots ";
+			this->button3->UseVisualStyleBackColor = false;
+			this->button3->Click += gcnew System::EventHandler(this, &InStayFacilitiesView::OnButton3Click);
+			//
+			// button4
+			//
+			this->button4->BackColor = System::Drawing::Color::OrangeRed;
+			this->button4->FlatAppearance->MouseOverBackColor = System::Drawing::Color::FromArgb(static_cast<System::Int32>(static_cast<System::Byte>(128)),
+				static_cast<System::Int32>(static_cast<System::Byte>(255)), static_cast<System::Int32>(static_cast<System::Byte>(128)));
+			this->button4->Font = (gcnew System::Drawing::Font(L"Century Gothic", 15));
+			this->button4->Location = System::Drawing::Point(22, 305);
+			this->button4->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->button4->Name = L"button4";
+			this->button4->Size = System::Drawing::Size(167, 40);
+			this->button4->TabIndex = 4;
+			this->button4->Text = L"Restaurants";
+			this->button4->UseVisualStyleBackColor = false;
+			this->button4->Click += gcnew System::EventHandler(this, &InStayFacilitiesView::OnButton4Click);
+			//
+			// Output_Panel
+			//
+			this->Output_Panel->AutoScroll = true;
+			this->Output_Panel->Font = (gcnew System::Drawing::Font(L"Century Gothic", 15));
+			this->Output_Panel->Location = System::Drawing::Point(206, 18);
+			this->Output_Panel->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->Output_Panel->Name = L"Output_Panel";
+			this->Output_Panel->Size = System::Drawing::Size(524, 396);
+			this->Output_Panel->TabIndex = 6;
+			//
+			// InStayFacilitiesView
+			//
+			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
+			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
+			this->AutoScroll = true;
+			this->Controls->Add(this->Output_Panel);
+			this->Controls->Add(this->button4);
+			this->Controls->Add(this->button3);
+			this->Controls->Add(this->button2);
+			this->Controls->Add(this->button1);
+			this->Margin = System::Windows::Forms::Padding(2, 2, 2, 2);
+			this->Name = L"InStayFacilitiesView";
+			this->Size = System::Drawing::Size(746, 434);
+			this->Load += gcnew System::EventHandler(this, &InStayFacilitiesView::OnUserControlInStayFacilitiesLoad);
+			this->ResumeLayout(false);
+
+		}
+#pragma endregion
+	private: System::Void OnButton1Click(System::Object^  sender, System::EventArgs^  e) {
+				 Output_Panel->Controls->Clear();
+				 Output_Panel->Controls->Add(gcnew ViewCabView);
+			 }
+	private: System::Void OnButton4Click(System::Object^  sender, System::EventArgs^  e) {
+				 Output_Panel->Controls->Clear();
+				 Output_Panel->Controls->Add(gcnew ViewRestaurantsView);
+			 }
+	private: System::Void OnButton2Click(System::Object^  sender, System::EventArgs^  e) {
+				 Output_Panel->Controls->Clear();
+				 Output_Panel->Controls->Add(gcnew ViewMessView);
+			 }
+	private: System::Void OnButton3Click(System::Object^  sender, System::EventArgs^  e) {
+				 Output_Panel->Controls->Clear();
+				 Output_Panel->Controls->Add(gcnew ViewTouristPlacesView);
+			 }
+	private: System::Void OnUserControlInStayFacilitiesLoad(System::Object^  sender, System::EventArgs^  e) {
+			 }
+	};
+
+}

@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8B6749DA-0CBA-4C4F-88D5-25DD734C6A4A}</ProjectGuid>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion><Keyword>ManagedCProj</Keyword>
+    <RootNamespace>GuestHouseManagement</RootNamespace>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset><CLRSupport>true</CLRSupport>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset><CLRSupport>true</CLRSupport>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)'=='Debug'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'">
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>main</EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>
+      </AdditionalDependencies>
+      <SubSystem>Windows</SubSystem>
+      <EntryPointSymbol>main</EntryPointSymbol>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)out\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)build\desktop\$(Configuration)\</IntDir>
+    <OutDir Condition="'$(Platform)'=='x64'">$(ProjectDir)out\x64\$(Configuration)\</OutDir>
+    <IntDir Condition="'$(Platform)'=='x64'">$(ProjectDir)build\desktop\x64\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup><ClCompile>
+    <AdditionalIncludeDirectories>desktop;desktop/views/Accounts;desktop/views/Amenities;desktop/views/Billing;desktop/views/Bookings;desktop/views/Feedback;desktop/views/Housekeeping;desktop/views/Rooms;desktop/views/Shell;desktop/views/Staff;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    <LanguageStandard>stdcpp17</LanguageStandard>
+    <ExceptionHandling>Async</ExceptionHandling>
+    <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+    <ConformanceMode>false</ConformanceMode>
+    <PrecompiledHeader>NotUsing</PrecompiledHeader>
+  </ClCompile></ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="desktop/views/Shell/WelcomeForm.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Shell/WelcomeForm.resx"><DependentUpon>WelcomeForm.h</DependentUpon><LogicalName>GuestHouseManagement.WelcomeForm.resources</LogicalName><ManifestResourceName>GuestHouseManagement.WelcomeForm</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Shell/CustomerHomepageForm.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Shell/CustomerHomepageForm.resx"><DependentUpon>CustomerHomepageForm.h</DependentUpon><LogicalName>GuestHouseManagement.CustomerHomepageForm.resources</LogicalName><ManifestResourceName>GuestHouseManagement.CustomerHomepageForm</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Bookings/EditBookingForm.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Bookings/EditBookingForm.resx"><DependentUpon>EditBookingForm.h</DependentUpon><LogicalName>GuestHouseManagement.EditBookingForm.resources</LogicalName><ManifestResourceName>GuestHouseManagement.EditBookingForm</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/EditStaffDetailsForm.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/EditStaffDetailsForm.resx"><DependentUpon>EditStaffDetailsForm.h</DependentUpon><LogicalName>GuestHouseManagement.EditStaffDetailsForm.resources</LogicalName><ManifestResourceName>GuestHouseManagement.EditStaffDetailsForm</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Feedback/FeedbackForm.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Feedback/FeedbackForm.resx"><DependentUpon>FeedbackForm.h</DependentUpon><LogicalName>GuestHouseManagement.FeedbackForm.resources</LogicalName><ManifestResourceName>GuestHouseManagement.FeedbackForm</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Shell/ReceptionForm.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Shell/ReceptionForm.resx"><DependentUpon>ReceptionForm.h</DependentUpon><LogicalName>GuestHouseManagement.ReceptionForm.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ReceptionForm</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/ShowGuestHouseFacilitiesForm.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/ShowGuestHouseFacilitiesForm.resx"><DependentUpon>ShowGuestHouseFacilitiesForm.h</DependentUpon><LogicalName>GuestHouseManagement.ShowGuestHouseFacilitiesForm.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ShowGuestHouseFacilitiesForm</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/AddCabDetailsView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/AddCabDetailsView.resx"><DependentUpon>AddCabDetailsView.h</DependentUpon><LogicalName>GuestHouseManagement.AddCabDetailsView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.AddCabDetailsView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/AddMessView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/AddMessView.resx"><DependentUpon>AddMessView.h</DependentUpon><LogicalName>GuestHouseManagement.AddMessView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.AddMessView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/AddPlacesView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/AddPlacesView.resx"><DependentUpon>AddPlacesView.h</DependentUpon><LogicalName>GuestHouseManagement.AddPlacesView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.AddPlacesView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/AddRestaurantView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/AddRestaurantView.resx"><DependentUpon>AddRestaurantView.h</DependentUpon><LogicalName>GuestHouseManagement.AddRestaurantView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.AddRestaurantView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Rooms/AddRoomView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Rooms/AddRoomView.resx"><DependentUpon>AddRoomView.h</DependentUpon><LogicalName>GuestHouseManagement.AddRoomView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.AddRoomView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Accounts/ApproveUsersView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Accounts/ApproveUsersView.resx"><DependentUpon>ApproveUsersView.h</DependentUpon><LogicalName>GuestHouseManagement.ApproveUsersView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ApproveUsersView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Bookings/BookingApprovalView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Bookings/BookingApprovalView.resx"><DependentUpon>BookingApprovalView.h</DependentUpon><LogicalName>GuestHouseManagement.BookingApprovalView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.BookingApprovalView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Feedback/CustomerAdminFeedbackView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Feedback/CustomerAdminFeedbackView.resx"><DependentUpon>CustomerAdminFeedbackView.h</DependentUpon><LogicalName>GuestHouseManagement.CustomerAdminFeedbackView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.CustomerAdminFeedbackView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Bookings/CustomerBookEditView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Bookings/CustomerBookEditView.resx"><DependentUpon>CustomerBookEditView.h</DependentUpon><LogicalName>GuestHouseManagement.CustomerBookEditView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.CustomerBookEditView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Bookings/CustomerBookingView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Bookings/CustomerBookingView.resx"><DependentUpon>CustomerBookingView.h</DependentUpon><LogicalName>GuestHouseManagement.CustomerBookingView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.CustomerBookingView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Feedback/CustomerFeedbackView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Feedback/CustomerFeedbackView.resx"><DependentUpon>CustomerFeedbackView.h</DependentUpon><LogicalName>GuestHouseManagement.CustomerFeedbackView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.CustomerFeedbackView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Housekeeping/CustomerHousekeepingView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Housekeeping/CustomerHousekeepingView.resx"><DependentUpon>CustomerHousekeepingView.h</DependentUpon><LogicalName>GuestHouseManagement.CustomerHousekeepingView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.CustomerHousekeepingView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Billing/ExtraChargesView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Billing/ExtraChargesView.resx"><DependentUpon>ExtraChargesView.h</DependentUpon><LogicalName>GuestHouseManagement.ExtraChargesView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ExtraChargesView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Rooms/FloorMapView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Rooms/FloorMapView.resx"><DependentUpon>FloorMapView.h</DependentUpon><LogicalName>GuestHouseManagement.FloorMapView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.FloorMapView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Billing/GenerateBillView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Billing/GenerateBillView.resx"><DependentUpon>GenerateBillView.h</DependentUpon><LogicalName>GuestHouseManagement.GenerateBillView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.GenerateBillView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Shell/GuestHouseDetailsView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Shell/GuestHouseDetailsView.resx"><DependentUpon>GuestHouseDetailsView.h</DependentUpon><LogicalName>GuestHouseManagement.GuestHouseDetailsView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.GuestHouseDetailsView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/GuestHouseInfoView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/GuestHouseInfoView.resx"><DependentUpon>GuestHouseInfoView.h</DependentUpon><LogicalName>GuestHouseManagement.GuestHouseInfoView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.GuestHouseInfoView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/InStayFacilitiesView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/InStayFacilitiesView.resx"><DependentUpon>InStayFacilitiesView.h</DependentUpon><LogicalName>GuestHouseManagement.InStayFacilitiesView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.InStayFacilitiesView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Accounts/SignInView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Accounts/SignInView.resx"><DependentUpon>SignInView.h</DependentUpon><LogicalName>GuestHouseManagement.SignInView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.SignInView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/MessRatesView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/MessRatesView.resx"><DependentUpon>MessRatesView.h</DependentUpon><LogicalName>GuestHouseManagement.MessRatesView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.MessRatesView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Accounts/PasswordChangeView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Accounts/PasswordChangeView.resx"><DependentUpon>PasswordChangeView.h</DependentUpon><LogicalName>GuestHouseManagement.PasswordChangeView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.PasswordChangeView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Rooms/RoomTypesView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Rooms/RoomTypesView.resx"><DependentUpon>RoomTypesView.h</DependentUpon><LogicalName>GuestHouseManagement.RoomTypesView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.RoomTypesView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Rooms/RoomTypeEditorView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Rooms/RoomTypeEditorView.resx"><DependentUpon>RoomTypeEditorView.h</DependentUpon><LogicalName>GuestHouseManagement.RoomTypeEditorView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.RoomTypeEditorView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Accounts/RegistrationView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Accounts/RegistrationView.resx"><DependentUpon>RegistrationView.h</DependentUpon><LogicalName>GuestHouseManagement.RegistrationView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.RegistrationView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffHomeView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffHomeView.resx"><DependentUpon>StaffHomeView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffHomeView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffHomeView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffBookingDisplayView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffBookingDisplayView.resx"><DependentUpon>StaffBookingDisplayView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffBookingDisplayView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffBookingDisplayView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffEditView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffEditView.resx"><DependentUpon>StaffEditView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffEditView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffEditView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffEditDetailsView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffEditDetailsView.resx"><DependentUpon>StaffEditDetailsView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffEditDetailsView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffEditDetailsView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Housekeeping/StaffHousekeepingApprovalView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Housekeeping/StaffHousekeepingApprovalView.resx"><DependentUpon>StaffHousekeepingApprovalView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffHousekeepingApprovalView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffHousekeepingApprovalView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffLeaveView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffLeaveView.resx"><DependentUpon>StaffLeaveView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffLeaveView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffLeaveView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffLeaveApprovalView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffLeaveApprovalView.resx"><DependentUpon>StaffLeaveApprovalView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffLeaveApprovalView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffLeaveApprovalView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffPlannerView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffPlannerView.resx"><DependentUpon>StaffPlannerView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffPlannerView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffPlannerView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffPlannerRequirementsView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffPlannerRequirementsView.resx"><DependentUpon>StaffPlannerRequirementsView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffPlannerRequirementsView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffPlannerRequirementsView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffRecordView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffRecordView.resx"><DependentUpon>StaffRecordView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffRecordView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffRecordView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffRegisterView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffRegisterView.resx"><DependentUpon>StaffRegisterView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffRegisterView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffRegisterView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Staff/StaffViewDetailsView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Staff/StaffViewDetailsView.resx"><DependentUpon>StaffViewDetailsView.h</DependentUpon><LogicalName>GuestHouseManagement.StaffViewDetailsView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StaffViewDetailsView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Rooms/StatusRoomView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Rooms/StatusRoomView.resx"><DependentUpon>StatusRoomView.h</DependentUpon><LogicalName>GuestHouseManagement.StatusRoomView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.StatusRoomView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Accounts/UserTypesView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Accounts/UserTypesView.resx"><DependentUpon>UserTypesView.h</DependentUpon><LogicalName>GuestHouseManagement.UserTypesView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.UserTypesView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/ViewCabView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/ViewCabView.resx"><DependentUpon>ViewCabView.h</DependentUpon><LogicalName>GuestHouseManagement.ViewCabView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ViewCabView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/ViewMessView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/ViewMessView.resx"><DependentUpon>ViewMessView.h</DependentUpon><LogicalName>GuestHouseManagement.ViewMessView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ViewMessView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/ViewRestaurantsView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/ViewRestaurantsView.resx"><DependentUpon>ViewRestaurantsView.h</DependentUpon><LogicalName>GuestHouseManagement.ViewRestaurantsView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ViewRestaurantsView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/views/Amenities/ViewTouristPlacesView.h"></ClInclude>
+    <EmbeddedResource Include="desktop/views/Amenities/ViewTouristPlacesView.resx"><DependentUpon>ViewTouristPlacesView.h</DependentUpon><LogicalName>GuestHouseManagement.ViewTouristPlacesView.resources</LogicalName><ManifestResourceName>GuestHouseManagement.ViewTouristPlacesView</ManifestResourceName></EmbeddedResource>
+    <ClInclude Include="desktop/Common.h"></ClInclude>
+    <ClInclude Include="desktop/DatabaseSettings.h"></ClInclude>
+    <ClInclude Include="desktop/TextConversion.h"></ClInclude>
+    <ClCompile Include="desktop/AssemblyInfo.cpp"></ClCompile>
+    <ClCompile Include="desktop/Program.cpp"></ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopyImages" AfterTargets="Build">
+    <ItemGroup><Images Include="desktop/image/*" /></ItemGroup>
+    <Copy SourceFiles="@(Images)" DestinationFolder="$(OutDir)image" />
+  </Target>
+</Project>
